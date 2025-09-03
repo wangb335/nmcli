@@ -125,7 +125,6 @@ bash <(curl -s https://raw.githubusercontent.com/wangb335/network_cli/main/netwo
 
 - **nmcli**: NetworkManager 命令行工具
 - **hostnamectl**: 用于管理系统主机名
-- **bash 脚本**: 使用 bash 函数和条件语句实现逻辑控制
 
 ## ⚠️ 注意事项
 
