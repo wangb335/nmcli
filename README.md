@@ -61,7 +61,7 @@ flowchart TD
 
 ## 📋 使用示例
 
->在支持bash的在线终端中运行,带参数执行示例（编号1网卡，场景1，IP 192.168.1.100，子网掩码 24，网关 192.168.1.1，DNS 8.8.8.8,114.114.114.114，主机名 my-server）
+>在支持bash的在线终端中运行,带参数执行示例（场景1，编号1网卡，IP 192.168.1.100，子网掩码 24，网关 192.168.1.1，DNS 8.8.8.8,114.114.114.114，主机名 my-server）
 
 ### 方法1：使用curl从GitHub下载单个脚本
 
@@ -77,28 +77,28 @@ chmod +x network_cli.sh
 ./network_cli.sh
 ```
 
-### 📌 配置静态 IP
+### 🖥️ 配置静态 IP
 
 ```bash
 # 为设备1配置静态IP
 ./network_cli.sh 1 1 192.168.1.100 24 192.168.1.1 8.8.8.8,114.114.114.114 my-server
 ```
 
-### 📌 创建新连接
+### 🔄 创建新连接
 
 ```bash
 # 为设备2创建新连接并配置IP
 ./network_cli.sh 2 2 10.0.0.10 24 10.0.0.1 8.8.8.8 workstation
 ```
 
-### 📌 删除连接
+### 🗑️ 删除连接
 
 ```bash
 # 删除设备1的连接
 ./network_cli.sh 3 1
 ```
 
-### 📌 恢复DHCP
+### 🔁 恢复DHCP
 
 ```bash
 # 将设备2恢复为DHCP模式
@@ -109,8 +109,20 @@ chmod +x network_cli.sh
 
 ### 2. 使用在线终端服务
 
+>务必执行一次不带参数命令，确认要配置网卡编号
+
+```bash
+curl -s https://raw.githubusercontent.com/wangb335/network_cli/main/network_cli.sh | bash 
+```
+
 ```bash
 curl -s https://raw.githubusercontent.com/wangb335/network_cli/main/network_cli.sh | bash -s -- 1 1 192.168.1.100 24 192.168.1.1 8.8.8.8,114.114.114.114 my-server
+```
+
+### 或
+
+```bash
+bash <(curl -s https://raw.githubusercontent.com/wangb335/network_cli/main/network_cli.sh)
 ```
 
 ```bash
@@ -121,7 +133,7 @@ bash <(curl -s https://raw.githubusercontent.com/wangb335/network_cli/main/netwo
 
 ## ⚙️ 技术细节
 
-该脚本使用了以下技术和命令：
+>该脚本使用了以下技术和命令：
 
 - **nmcli**: NetworkManager 命令行工具
 - **hostnamectl**: 用于管理系统主机名
